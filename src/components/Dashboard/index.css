@@ -1,0 +1,66 @@
+.container {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  font-family: sans-serif;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  gap: 1rem;
+}
+
+input[type="text"] {
+  padding: 0.5rem;
+  width: 300px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+th, td {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+th {
+  background-color: #f8f9fa;
+  cursor: pointer;
+  user-select: none;
+}
+
+th:hover {
+  background-color: #e9ecef;
+}
+
+.user-row {
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.user-row:hover {
+  background-color: #f1f3f5;
+}
+
+.detail-card {
+  border: 1px solid #ddd;
+  padding: 2rem;
+  border-radius: 8px;
+  line-height: 1.6;
+}
+
+.back-btn {
+  margin-bottom: 1rem;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+

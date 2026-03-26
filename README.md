@@ -1,70 +1,48 @@
-# Getting Started with Create React App
+# User Directory Dashboard
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A high-performance React application that fetches user data from a REST API and provides an interactive, searchable, and sortable interface.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **Dynamic User Table**: Displays Name, Email, Phone, and Company in a clean, structured layout.
+- **Real-Time Search**: Filter users by Name or Email instantly (client-side).
+- **Text Highlighting**: Matches are visually highlighted using a custom Regex-based marking system for superior UX.
+- **Advanced Sorting**: 
+  - Toggle sorting for **Name** and **Company** columns.
+  - Supports both Ascending and Descending orders.
+  - Uses Unicode sort indicators (`\u25B4` / `\u25BE`) for a professional UI.
+- **Responsive Design**: Built with pure CSS to demonstrate strong layout fundamentals without external dependencies.
 
-### `npm start`
+## Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **React 18** (Functional Components & Hooks)
+- **CSS3** (Flexbox & Custom Transitions)
+- **JSONPlaceholder API** (Data Source)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Installation & Setup
 
-### `npm test`
+Install dependencies:
+    npm install
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Run the application:
+    npm start
 
-### `npm run build`
+The app will typically be available at http://localhost:3000.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Project Structure
+Plaintext
+src/
+├── App.jsx           # Main Application component
+├── App.css           # Custom styling (Standard CSS)
+├── components
+├    ├──index.js
+├    └──index.css      # Core logic (Fetching, Search, Sort, Highlight)
+└── main.jsx          # Entry point
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Technical Highlights:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Derived State Pattern: Instead of storing filtered lists in multiple state variables, the UI calculates the filtered/sorted view during render. This prevents "state-sync" bugs and improves performance.
 
-### `npm run eject`
+Custom Highlighting Logic: Implemented a robust helper function that splits text strings via Regular Expressions to wrap search matches in <mark> tags.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Nested Data Handling: Correctly handles sorting for nested JSON objects (e.g., user.company.name).
